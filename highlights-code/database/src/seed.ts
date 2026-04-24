@@ -1,0 +1,217 @@
+import { db, menuItemsTable } from "./index";
+
+const MENU_ITEMS = [
+  // Appetizers
+  {
+    name: "Masala Fries",
+    description: "Crispy golden fries tossed in our signature blend of Indian spices and herbs.",
+    price: 149,
+    category: "appetizers" as const,
+    imageUrl: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Paneer Tikka Bites",
+    description: "Tender paneer cubes marinated in yogurt and spices, grilled to perfection.",
+    price: 229,
+    category: "appetizers" as const,
+    imageUrl: "https://images.unsplash.com/photo-1567337710282-00832b415979?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Crispy Corn",
+    description: "Sweet corn kernels tossed with butter, spices, and a hint of lemon.",
+    price: 179,
+    category: "appetizers" as const,
+    imageUrl: "https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Loaded Nachos",
+    description: "Tortilla chips piled high with cheese sauce, jalapeños, sour cream, and salsa.",
+    price: 269,
+    category: "appetizers" as const,
+    imageUrl: "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  // Mains
+  {
+    name: "Highlights Club Sandwich",
+    description: "Triple-decker toasted sandwich with grilled chicken, cheese, lettuce, and tomato.",
+    price: 299,
+    category: "mains" as const,
+    imageUrl: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Butter Chicken Bowl",
+    description: "Creamy tomato-based chicken curry served over steamed basmati rice.",
+    price: 349,
+    category: "mains" as const,
+    imageUrl: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Paneer Tikka Masala",
+    description: "Rich paneer tikka in a velvety masala gravy, served with garlic naan.",
+    price: 319,
+    category: "mains" as const,
+    imageUrl: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Zinger Burger",
+    description: "Spicy crispy chicken fillet, lettuce, and mayo in a toasted sesame bun.",
+    price: 249,
+    category: "mains" as const,
+    imageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Veg Fried Rice",
+    description: "Wok-tossed rice with seasonal vegetables, soy sauce, and aromatic spices.",
+    price: 219,
+    category: "mains" as const,
+    imageUrl: "https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Chicken Shawarma Wrap",
+    description: "Marinated chicken, garlic sauce, pickles, and fresh veggies in a soft pita.",
+    price: 279,
+    category: "mains" as const,
+    imageUrl: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Mushroom Risotto",
+    description: "Creamy Arborio rice with sautéed mushrooms, parmesan, and fresh herbs.",
+    price: 329,
+    category: "mains" as const,
+    imageUrl: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  // Desserts
+  {
+    name: "Belgian Waffle",
+    description: "Fluffy golden waffle topped with fresh berries, whipped cream, and maple syrup.",
+    price: 229,
+    category: "desserts" as const,
+    imageUrl: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Chocolate Lava Cake",
+    description: "Warm dark chocolate cake with a gooey molten center, served with vanilla ice cream.",
+    price: 249,
+    category: "desserts" as const,
+    imageUrl: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Gulab Jamun",
+    description: "Soft milk-solid dumplings soaked in rose-flavored sugar syrup, served warm.",
+    price: 149,
+    category: "desserts" as const,
+    imageUrl: "https://images.unsplash.com/photo-1666200089372-4a40e9049ca7?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Nutella Brownie",
+    description: "Fudgy walnut brownie drizzled with warm Nutella and a scoop of vanilla ice cream.",
+    price: 219,
+    category: "desserts" as const,
+    imageUrl: "https://images.unsplash.com/photo-1564355808539-22fda35bed7e?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Mango Kulfi",
+    description: "Traditional Indian frozen dessert made with condensed milk and fresh Alphonso mango.",
+    price: 169,
+    category: "desserts" as const,
+    imageUrl: "https://images.unsplash.com/photo-1488900128323-21503983a07e?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  // Drinks
+  {
+    name: "Highlights Cold Coffee",
+    description: "Our signature chilled coffee blend with milk, ice, and a hint of caramel.",
+    price: 179,
+    category: "drinks" as const,
+    imageUrl: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Classic Cappuccino",
+    description: "Espresso with equal parts steamed milk and thick velvety foam.",
+    price: 159,
+    category: "drinks" as const,
+    imageUrl: "https://images.unsplash.com/photo-1557006021-b85faa2bc5e2?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Oreo Milkshake",
+    description: "Thick creamy blend of crushed Oreo cookies, vanilla ice cream, and milk.",
+    price: 219,
+    category: "drinks" as const,
+    imageUrl: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Strawberry Milkshake",
+    description: "Fresh strawberries blended with creamy vanilla ice cream and whole milk.",
+    price: 199,
+    category: "drinks" as const,
+    imageUrl: "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Chocolate Milkshake",
+    description: "Decadent blend of Belgian chocolate ice cream, cocoa, and fresh milk.",
+    price: 199,
+    category: "drinks" as const,
+    imageUrl: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Fresh Lime Soda",
+    description: "Refreshing blend of fresh lime juice, mint, and chilled sparkling water.",
+    price: 99,
+    category: "drinks" as const,
+    imageUrl: "https://images.unsplash.com/photo-1621263764928-df1444c5e859?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Mango Lassi",
+    description: "Thick and creamy Alphonso mango blended with chilled yogurt and a pinch of cardamom.",
+    price: 149,
+    category: "drinks" as const,
+    imageUrl: "https://images.unsplash.com/photo-1527960471264-932f39eb5846?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Masala Chai",
+    description: "Aromatic spiced tea brewed with ginger, cardamom, and cinnamon in whole milk.",
+    price: 79,
+    category: "drinks" as const,
+    imageUrl: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+  {
+    name: "Virgin Mojito",
+    description: "Muddled mint, lime juice, sugar syrup, and chilled soda water over crushed ice.",
+    price: 149,
+    category: "drinks" as const,
+    imageUrl: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=600&auto=format&fit=crop",
+    available: true,
+  },
+];
+
+export async function seedMenuIfEmpty() {
+  const existing = await db.select().from(menuItemsTable).limit(1);
+  if (existing.length > 0) {
+    return;
+  }
+  await db.insert(menuItemsTable).values(MENU_ITEMS);
+  console.log(`[seed] Inserted ${MENU_ITEMS.length} menu items.`);
+}

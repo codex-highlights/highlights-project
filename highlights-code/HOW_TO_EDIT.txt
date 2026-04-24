@@ -1,0 +1,40 @@
+HIGHLIGHTS - The Party Coffee Lounge
+=====================================
+
+FOLDER STRUCTURE:
+-----------------
+frontend/src/         → Website (React)
+  pages/Home.tsx      → Main page (hero, menu, contact)
+  pages/Admin.tsx     → Admin dashboard (live orders + logout)
+  pages/AdminLogin.tsx→ Admin login page
+  components/cart/    → Cart drawer with order confirmation
+  components/layout/  → Navbar
+
+backend/src/          → API Server (Express)
+  routes/menu.ts      → GET /api/menu
+  routes/orders.ts    → GET/POST/PATCH /api/orders
+  routes/auth.ts      → Login / Logout / Me
+
+database/src/         → Database (PostgreSQL)
+  schema/menuItems.ts → Menu item table structure
+  schema/orders.ts    → Orders table structure
+  seed.ts             → All 25 menu items (edit prices/names here)
+
+ADMIN LOGIN:
+------------
+URL:      yoursite.replit.app/admin/login
+Password: highlights2024
+
+TO CHANGE THE ADMIN PASSWORD:
+------------------------------
+Set the environment variable ADMIN_PASSWORD to your new password
+OR edit: backend/src/routes/auth.ts → line with "highlights2024"
+
+TO CHANGE MENU ITEMS / PRICES:
+-------------------------------
+Edit: database/src/seed.ts
+Categories allowed: "appetizers", "mains", "desserts", "drinks"
+
+TO CHANGE CONTACT INFO:
+-----------------------
+Edit: frontend/src/pages/Home.tsx → search "123 Food Street"
